@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Local Business • One Page</title>
+
+<link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  /* ========== Base ========== */
+  :root{
+    --blue-1: #0078ff;
+    --blue-2: #00c6ff;
+    --accent-1: #ffd700; /* available if you want gold later */
+    --glass-bg: rgba(255,255,255,0.08);
+    --card-shadow: 0 8px 30px rgba(0,0,0,0.10);
+    --radius: 20px;
+    --text:#222;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    background:transparent;
+    color:var(--text);
+    -webkit-tap-highlight-color: transparent;
+  }
+  a{color:inherit}
+  .section{padding:72px 20px; max-width:1100px; margin:0 auto}
+  h1,h2,h3{margin:0 0 12px 0}
+  p{margin:0 0 16px 0; color:#444}
+
+  /* ========== HERO ========== */
+  .hero{
+    padding:84px 20px;
+    text-align:center;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .hero .card{
+    display:inline-block;
+    padding:36px;
+    border-radius:28px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    text-align:center;
+    min-width:300px;
+  }
+  .hero-title{
+    font-size:34px;
+    font-weight:700;
+    color:var(--blue-1);
+    margin-bottom:8px;
+  }
+  .hero-sub{
+    color:#555;
+    font-size:16px;
+    margin-bottom:20px;
+    max-width:760px;
+    margin-left:auto;margin-right:auto;
+  }
+
+  /* CTAs */
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 26px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    text-decoration:none;
+    border:none;
+    transition:all .18s ease;
+  }
+
+  .btn-call{
+    background: linear-gradient(135deg,var(--blue-1),var(--blue-2));
+    color:#fff;
+    box-shadow:0 8px 24px rgba(0,120,255,0.28);
+  }
+  .btn-call:hover{transform:translateY(-4px); box-shadow:0 18px 40px rgba(0,120,255,0.35)}
+
+  .btn-book{
+    background: linear-gradient(135deg,#ffd700,#ff6f61); /* golden → orange-pink */
+    color:#111;
+    box-shadow:0 8px 24px rgba(255,111,97,0.22);
+  }
+  .btn-book:hover{transform:translateY(-4px); box-shadow:0 18px 40px rgba(255,111,97,0.30)}
+
+  .hero-trust{font-size:14px;color:#666;margin-top:8px}
+
+  /* ========== FLOATING SIDE BUTTONS ========== */
+  .floating{
+    position:fixed;
+    right:18px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    z-index:9999;
+  }
+  .float-btn{
+    width:50px;height:50px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    color:#fff;background:var(--blue-1);font-size:18px;text-decoration:none;
+    box-shadow:0 10px 30px rgba(0,120,255,0.18);
+    transition:transform .18s, box-shadow .18s;
+  }
+  .float-btn:hover{transform:translateY(-6px) scale(1.06); box-shadow:0 18px 40px rgba(0,120,255,0.28)}
+
+  /* ========== ABOUT (glass) ========== */
+  .about .glass{
+    padding:26px;border-radius:18px;background:var(--glass-bg);
+    border:1px solid rgba(255,255,255,0.10); box-shadow:var(--card-shadow);backdrop-filter:blur(6px);
+    max-width:860px;margin:0 auto;text-align:center;
+  }
+  .about h2{color:var(--blue-1);font-size:28px;margin-bottom:8px}
+  .about p{color:#444; font-size:15px}
+
+  .showoff-row{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .show-btn{
+    padding:10px 22px;border-radius:999px;border:none;cursor:pointer;font-weight:600;
+    background:linear-gradient(90deg,#f8f9fa,#eee); color:var(--blue-1); box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    transition:transform .14s, box-shadow .14s;
+  }
+  .show-btn:active{transform:scale(.98)}
+
+  /* ========== SERVICES GRID ========== */
+  .services h2{color:var(--blue-1);font-size:28px;margin-bottom:6px}
+  .services p.lead{color:#555;max-width:760px;margin:0 auto 20px auto}
+  .grid{
+    display:grid;
+    gap:18px;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    margin-top:16px;
+  }
+  .card-service{
+    padding:18px;border-radius:16px;background:var(--glass-bg);border:1px solid rgba(255,255,255,0.07);
+    box-shadow:0 8px 30px rgba(0,0,0,0.06); text-align:left;
+  }
+  .card-service h3{color:var(--blue-1);font-size:18px;margin-bottom:8px}
+  .card-service p{color:#444;font-size:14px;line-height:1.5;margin-bottom:12px}
+  .small-btn{background:linear-gradient(135deg,#ffd700,#ff6f61);color:#111;padding:8px 14px;border-radius:999px;border:none;font-weight:700;cursor:pointer}
+  .small-btn:active{transform:scale(.98)}
+
+  /* ========== POPUP FORM ========== */
+  .popup-wrap{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:9998;align-items:center;justify-content:center;
+    padding:20px;
+  }
+  .popup{
+    width:100%;max-width:420px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,0.3);
+  }
+  .popup h3{margin-bottom:6px;color:var(--blue-1)}
+  .form-row{display:flex;gap:10px;margin-bottom:10px}
+  .form-row .flex{flex:1}
+  input[type="text"], input[type="tel"], input[type="date"], input[type="time"], textarea{
+    width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;font-size:14px;
+  }
+  textarea{min-height:80px;resize:vertical;padding-top:10px}
+  .form-actions{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:8px}
+  .btn-submit{background:linear-gradient(135deg,#ffd700,#ff6f61);padding:10px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+  .btn-close{background:#eee;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+
+  /* ========== FOOTER ========== */
+  footer{
+    margin-top:40px;background:transparent;padding:36px 20px 56px 20px;text-align:center;
+  }
+  .footer-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+  .footer-cta .btn{padding:10px 18px}
+  .socials{display:flex;gap:12px;justify-content:center;margin-bottom:10px}
+  .socials a{color:var(--blue-1);font-size:20px;text-decoration:none}
+  footer small{color:#777;font-size:13px}
+
+  /* ========== Tiny UI helpers ========== */
+  .muted{color:#777;font-size:13px}
+  @media (max-width:600px){
+    .hero-title{font-size:26px}
+    .hero .card{padding:22px}
+    .floating{right:10px}
+  }
+
+  /* ========== Click "blow" animation for show-off buttons ========== */
+  .blow {
+    position: relative;
+    overflow: visible;
+  }
+  .blow:after{
+    content:"";
+    position:absolute;
+    left:50%;top:50%;
+    width:6px;height:6px;border-radius:50%;
+    background:rgba(255,111,97,0.18);
+    transform:translate(-50%,-50%) scale(0);
+    opacity:0;
+    transition:transform .4s ease, opacity .3s;
+  }
+  .blow.play:after{
+    transform:translate(-50%,-50%) scale(18);
+    opacity:1;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s;
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- Floating side quick buttons -->
+  <div class="floating" aria-hidden>
+    <a class="float-btn" href="#about" title="About"><i class="fa-solid fa-circle-info"></i></a>
+    <a class="float-btn" href="https://wa.me/919116572286" title="WhatsApp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    <a class="float-btn" href="tel:+919116572286" title="Call"><i class="fa-solid fa-phone"></i></a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" role="banner">
+    <div class="card" role="article" aria-label="Hero card">
+      <h1 class="hero-title">Your Trusted Local <span>Business Partner</span></h1>
+      <p class="hero-sub">Professional services, real people — fast bookings, reliable service, and trusted results in your area.</p>
+
+      <div class="cta-row" role="navigation" aria-label="Primary calls to action">
+        <a class="btn btn-call" href="tel:+919116572286" aria-label="Call Now">📞 Call Now</a>
+        <button class="btn btn-book" id="openFormBtn" aria-haspopup="dialog">💬 Book Now (WhatsApp)</button>
+      </div>
+
+      <div class="hero-trust">⭐⭐⭐⭐⭐ Trusted by 500+ customers</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about" aria-labelledby="aboutTitle">
+    <div class="about-card glass">
+      <h2 id="aboutTitle">About Our Business</h2>
+      <p>We deliver professional services with a focus on trust and quality. Quick response, friendly staff, and fair pricing — local business you can depend on.</p>
+
+      <div class="showoff-row" aria-hidden>
+        <button class="show-btn blow" onclick="playBlow(this)">Learn More</button>
+        <button class="show-btn blow" onclick="playBlow(this)">Why Choose Us</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services" aria-labelledby="servicesTitle">
+    <h2 id="servicesTitle">Our Services</h2>
+    <p class="lead">Designed to meet local needs — each service is delivered carefully by trained professionals. Simple, transparent pricing and real results.</p>
+
+    <div class="grid">
+      <div class="card-service glass">
+        <h3>Service One</h3>
+        <p>Detailed explanation and benefit-driven lines to let customers know what problem this service solves and why it works.</p>
+        <button class="small-btn blow" onclick="playBlow(this)">Know More</button>
+      </div>
+
+      <div class="card-service glass">
+        <h3>Service Two</h3>
+        <p>A few more lines explaining features, who it's for, expected outcome and quick reassurance for new customers.</p>
+        <button class="small-btn blow" onclick="playBlow(this)">Know More</button>
+      </div>
+
+      <div class="card-service glass">
+        <h3>Service Three</h3>
+        <p>Short, benefit-led description that highlights value and builds trust so visitors feel confident to call or book.</p>
+        <button class="small-btn blow" onclick="playBlow(this)">Know More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPUP APPOINTMENT FORM -->
+  <div id="popup" class="popup-wrap" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="popup" role="document">
+      <h3>Book Appointment</h3>
+      <p class="muted">Fill details & we'll open WhatsApp with your message for confirmation.</p>
+
+      <form id="appointForm" autocomplete="off">
+        <div class="form-row">
+          <input class="flex" type="text" id="name" placeholder="Your Name" required>
+        </div>
+
+        <div class="form-row">
+          <input class="flex" type="tel" id="phone" placeholder="Mobile Number" required>
+        </div>
+
+        <div class="form-row">
+          <input class="flex" type="text" id="service" placeholder="Service (e.g. haircut, facial)" required>
+        </div>
+
+        <div class="form-row">
+          <input type="date" id="date" class="flex" required>
+          <input type="time" id="time" class="flex" required>
+        </div>
+
+        <div class="form-row">
+          <textarea id="message" placeholder="Any message (optional)"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-close" id="closePopup">Cancel</button>
+          <button type="submit" class="btn-submit">Send to WhatsApp</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-cta">
+      <a class="btn btn-book" href="https://wa.me/919116572286" target="_blank" rel="noopener">💬 Book on WhatsApp</a>
+      <a class="btn btn-call" href="tel:+919116572286">📞 Call Now</a>
+      <a class="btn btn-accent" href="tel:+919116572286">☎ Quick Call</a>
+    </div>
+
+    <div class="socials" role="navigation" aria-label="Social links">
+      <a href="https://wa.me/919116572286" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="https://www.facebook.com" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+
+    <small>© <span id="year"></span> Your Business Name. All rights reserved.</small>
+  </footer>
+
+<script>
+  // set year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // popup open/close
+  const popup = document.getElementById('popup');
+  const openBtn = document.getElementById('openFormBtn');
+  const closeBtn = document.getElementById('closePopup');
+
+  openBtn.addEventListener('click', () => {
+    popup.style.display = 'flex';
+    popup.setAttribute('aria-hidden','false');
+    document.getElementById('name').focus();
+  });
+  closeBtn.addEventListener('click', () => {
+    popup.style.display = 'none';
+    popup.setAttribute('aria-hidden','true');
+  });
+
+  // blow animation for show-off buttons
+  function playBlow(el){
+    el.classList.remove('play');
+    // force reflow
+    void el.offsetWidth;
+    el.classList.add('play');
+    // remove after animation
+    setTimeout(()=> el.classList.remove('play'), 800);
+  }
+
+  // Appointment form -> open WhatsApp with prefilled message
+  document.getElementById('appointForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    // collect
+    const name = encodeURIComponent(document.getElementById('name').value.trim() || 'N/A');
+    const phone = encodeURIComponent(document.getElementById('phone').value.trim() || 'N/A');
+    const service = encodeURIComponent(document.getElementById('service').value.trim() || 'N/A');
+    const date = encodeURIComponent(document.getElementById('date').value || 'N/A');
+    const time = encodeURIComponent(document.getElementById('time').value || 'N/A');
+    const message = encodeURIComponent(document.getElementById('message').value.trim() || '');
+
+    // Build message (use %0A for newline)
+    const text =
+      `*New Appointment Request*%0A` +
+      `Name: ${name}%0A` +
+      `Phone: ${phone}%0A` +
+      `Service: ${service}%0A` +
+      `Date: ${date}%0A` +
+      `Time: ${time}%0A` +
+      `Message: ${message}`;
+
+    // WhatsApp number (demo) — replace with client's full number (country code + number)
+    const waNumber = '910000000000';
+
+    // open wa.me link
+    const url = `https://wa.me/${waNumber}?text=${text}`;
+    window.open(url, '_blank');
+
+    // close popup
+    popup.style.display = 'none';
+    popup.setAttribute('aria-hidden','true');
+
+    // optional: reset form after short delay
+    setTimeout(()=> document.getElementById('appointForm').reset(), 800);
+  });
+
+  // Close popup on ESC
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && popup.style.display === 'flex'){
+      popup.style.display = 'none';
+      popup.setAttribute('aria-hidden','true');
+    }
+  });
+
+  // Accessibility: prevent tab focus while popup hidden (simple)
+  // (left intentionally minimal for speed)
+</script>
+
+</body>
+</html>
